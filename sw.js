@@ -1,4 +1,4 @@
-const CACHE = "coloring-book-v2";
+const CACHE = "coloring-book-v3";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./img/cover.webp", "./img/icon-192.png", "./img/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -26,7 +26,9 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
-  e.respondWith(fetch(req).then(res => {
+  // always ask the network for the page itself, so a new build shows up immediately
+  const net = req.mode === "navigate" ? fetch(req, { cache: "reload" }) : fetch(req);
+  e.respondWith(net.then(res => {
     if (res && res.ok && req.mode === "navigate") {
       const copy = res.clone();
       caches.open(CACHE).then(c => c.put(req, copy));
