@@ -420,6 +420,38 @@ function speak(text, lang, btn) {
   u.onend = clear; u.onerror = clear;
   synth.speak(u);
 }
+/* ================= recorded Arabic clips ================= */
+/* 30 real recordings bundled with the site (audio/01.mp3 … audio/30.mp3),
+   so the Arabic name plays even on a phone with no Arabic voice pack installed. */
+let clipAudio = null;
+function clipUrl(n) { return "audio/" + String(n).padStart(2, "0") + ".mp3"; }
+function stopClip() { if (clipAudio) { try { clipAudio.pause(); } catch (e) {} clipAudio = null; } }
+function warmClips(list) { list.forEach(n => { if (n >= 1 && n <= 30) fetch(clipUrl(n)).catch(() => {}); }); }
+function playArClip(n, btn) {
+  const paper = $("paper"), arEl = $("arName");
+  const clear = () => {
+    paper.classList.remove("speaking");
+    if (btn) btn.classList.remove("pulse", "playing");
+    arEl.classList.remove("lit");
+  };
+  clear();
+  if (synth) synth.cancel();
+  stopClip();
+  const a = new Audio(clipUrl(n));
+  a.preload = "auto";
+  clipAudio = a;
+  a.addEventListener("playing", () => {
+    paper.classList.add("speaking");
+    if (btn) btn.classList.add("pulse", "playing");
+    arEl.classList.add("lit");
+    markHeard(n);
+  });
+  a.addEventListener("ended", clear);
+  a.addEventListener("error", () => { clear(); speak(PAGES[n - 1].sayAr, "ar-EG", btn); });
+  const played = a.play();
+  if (played && played.catch) played.catch(() => { clear(); speak(PAGES[n - 1].sayAr, "ar-EG", btn); });
+}
+
 function markHeard(n) {
   heard.add(n);
   localStorage.setItem("heard", JSON.stringify([...heard]));
@@ -681,6 +713,7 @@ function renderPage(n, dir) {
     $("undoBtn").disabled = ops.length === 0;
   });
   [current - 1, current + 1].forEach(k => { if (k >= 1 && k <= 30) { const pre = new Image(); pre.src = img(k); } });
+  warmClips([current - 1, current, current + 1]);
 }
 
 function openPage(n, push) { renderPage(n); show("page", push); }
@@ -709,13 +742,9 @@ $("gridBack").addEventListener("click", () => show("home"));
 $("backBtn").addEventListener("click", () => { buildGrid(); show("grid"); });
 $("prevBtn").addEventListener("click", () => { if (current > 1) renderPage(current - 1, -1); });
 $("nextBtn").addEventListener("click", () => { if (current < 30) renderPage(current + 1, 1); });
-$("speakAr").addEventListener("click", e => {
-  if (voices.length && !hasLang("ar")) {
-    $("voiceHint").textContent = "الصوت العربي مش متسطّب على الجهاز. نزّله من إعدادات الصوت في الموبايل، أو اسمع الإنجليزي.";
-  }
-  speak(PAGES[current - 1].sayAr, "ar-EG", e.currentTarget);
-});
+$("speakAr").addEventListener("click", e => playArClip(current, e.currentTarget));
 $("speakEn").addEventListener("click", e => speak(PAGES[current - 1].sayEn, "en-US", e.currentTarget));
+setTimeout(() => warmClips(PAGES.map((_, i) => i + 1)), 2600);
 $("undoBtn").addEventListener("click", () => {
   if (!ops.length) return;
   ops.pop();

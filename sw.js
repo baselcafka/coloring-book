@@ -1,4 +1,4 @@
-const CACHE = "coloring-book-v3";
+const CACHE = "coloring-book-v4";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./img/cover.webp", "./img/icon-192.png", "./img/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -14,7 +14,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
-  if (req.destination === "image") {
+  if (req.destination === "image" || req.destination === "audio") {
     e.respondWith(caches.open(CACHE).then(async c => {
       const hit = await c.match(req);
       if (hit) return hit;
