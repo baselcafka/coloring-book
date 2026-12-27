@@ -1,4 +1,4 @@
-const CACHE = "coloring-book-v1";
+const CACHE = "coloring-book-v2";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./img/cover.webp", "./img/icon-192.png", "./img/icon-512.png"];
 
 self.addEventListener("install", e => {
