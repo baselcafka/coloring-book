@@ -46,7 +46,7 @@
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23BFDCCB' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M20 24l2.4 5.6L28 32l-5.6 2.4L20 40l-2.4-5.6L12 32l5.6-2.4z'/%3E%3Ccircle cx='92' cy='30' r='3.4'/%3E%3Cpath d='M74 96c3-6 9-6 12 0'/%3E%3Ccircle cx='40' cy='86' r='2.2'/%3E%3C/g%3E%3C/svg%3E");
   }
-  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
+  .wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px calc(20px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;justify-content:center}
   .screen{display:none}
   .screen.active{display:block;animation:rise .32s cubic-bezier(.22,.9,.28,1)}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -103,8 +103,8 @@
 
   /* ---------- page ---------- */
   .paper{
-    background:var(--paper);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow);
-    position:relative;display:grid;place-items:center;height:min(44dvh,400px);
+    background:var(--paper);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow);
+    position:relative;display:grid;place-items:center;height:min(42dvh,370px);
     transition:box-shadow .25s ease, transform .2s ease
   }
   .paper.speaking{box-shadow:0 0 0 4px rgba(242,116,95,.35), var(--shadow);transform:scale(.99)}
@@ -114,16 +114,43 @@
     box-shadow:0 8px 18px -8px rgba(23,49,58,.55);border:3px solid var(--mint)
   }
   .paper img{
-    position:absolute;top:18px;left:18px;right:18px;bottom:18px;
-    width:calc(100% - 36px);height:calc(100% - 36px);object-fit:contain;display:block
+    position:absolute;top:14px;left:14px;right:14px;bottom:14px;
+    width:calc(100% - 28px);height:calc(100% - 28px);object-fit:contain;display:block
   }
-  .nameplate{background:#fff;border-radius:var(--r-md);margin-top:12px;padding:10px 16px 12px;text-align:center;box-shadow:0 12px 26px -18px rgba(23,49,58,.9)}
-  .ar-name{font-size:clamp(26px,8vw,34px);font-weight:800;line-height:1.2;margin:0;transition:transform .2s ease,color .2s}
+  .paper canvas{
+    position:absolute;top:14px;left:14px;right:14px;bottom:14px;margin:auto;
+    width:auto;height:auto;max-width:calc(100% - 28px);max-height:calc(100% - 28px);
+    display:block;touch-action:manipulation;border-radius:6px;cursor:crosshair
+  }
+  .paper canvas{cursor:crosshair;border-radius:8px}
+
+  .palette{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:8px 2px 6px;justify-items:center}
+  .sw{
+    width:40px;height:40px;flex:none;border-radius:50%;border:3px solid #fff;cursor:pointer;
+    box-shadow:0 5px 12px -7px rgba(23,49,58,.95);transition:transform .12s ease;position:relative
+  }
+  .sw:active{transform:scale(.92)}
+  .sw[aria-pressed="true"]{transform:scale(1.12);box-shadow:0 0 0 3px var(--ink),0 6px 14px -8px rgba(23,49,58,.9)}
+  .sw.eraser::after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px dashed #C7D8D2}
+  .tools{display:flex;align-items:center;gap:9px;margin-top:8px}
+  .tool{
+    width:52px;height:52px;flex:none;border:0;border-radius:16px;background:#fff;color:var(--ink);
+    box-shadow:0 5px 0 #CBE2D5;display:grid;place-items:center;cursor:pointer;font-family:inherit
+  }
+  .tool:active{transform:translateY(3px);box-shadow:0 2px 0 #CBE2D5}
+  .tool svg{width:24px;height:24px}
+  .tool[disabled]{opacity:.35}
+  .tool.wide{flex:1;width:auto;gap:8px;display:flex;font-size:16px;font-weight:800;padding:0 14px}
+  .tool.save{background:linear-gradient(180deg,#43B3BE,var(--teal));color:#fff;box-shadow:0 5px 0 var(--teal-dark)}
+  .tool.save:active{box-shadow:0 2px 0 var(--teal-dark)}
+  .firsthint{font-size:13px;color:#7A9298;text-align:center;margin:6px 0 0;line-height:1.45}
+  .nameplate{background:#fff;border-radius:var(--r-md);margin-top:10px;padding:7px 14px 9px;text-align:center;box-shadow:0 12px 26px -18px rgba(23,49,58,.9)}
+  .ar-name{font-size:clamp(24px,7vw,30px);font-weight:800;line-height:1.15;margin:0;transition:transform .2s ease,color .2s}
   .en-name{font-family:Fredoka,sans-serif;font-size:14px;letter-spacing:.2em;color:var(--ink-soft);margin:4px 0 0;font-weight:600}
   .ar-name.lit{transform:scale(1.06);color:var(--coral)}
   .en-name.lit{color:var(--teal);letter-spacing:.26em}
 
-  .speak-row{display:flex;gap:10px;margin-top:14px}
+  .speak-row{display:flex;gap:10px;margin-top:10px}
   .speak{
     flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;
     padding:15px 10px;font-family:inherit;font-size:17px;font-weight:800;cursor:pointer;
@@ -141,16 +168,18 @@
   .speak.playing .wave{display:inline-flex}
   .speak.playing .spk{display:none}
 
-  .pager{display:flex;align-items:center;gap:12px;margin-top:14px}
-  .pager .nav{
-    width:56px;height:56px;flex:none;border:0;border-radius:50%;background:#fff;color:var(--ink);
-    box-shadow:0 6px 0 #CBE2D5;display:grid;place-items:center;cursor:pointer
+  .nav{
+    position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;border-radius:50%;
+    background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 6px 16px -8px rgba(23,49,58,.85);z-index:3
   }
-  .pager .nav:active{transform:translateY(3px);box-shadow:0 3px 0 #CBE2D5}
-  .pager .nav[disabled]{opacity:.35;cursor:default;box-shadow:0 6px 0 #CBE2D5}
-  .pager .nav svg{width:26px;height:26px}
-  .bar{flex:1;height:12px;border-radius:8px;background:#fff;box-shadow:inset 0 2px 4px rgba(23,49,58,.12);overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s ease}
+  .nav.prev{inset-inline-start:4px}
+  .nav.next{inset-inline-end:4px}
+  .nav:active{background:#fff}
+  .nav[disabled]{opacity:0;pointer-events:none}
+  .nav svg{width:22px;height:22px}
+  .bar{height:8px;border-radius:6px;background:#fff;box-shadow:inset 0 2px 4px rgba(23,49,58,.12);overflow:hidden;margin:0 2px 10px}
+  .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--coral),var(--gold));transition:width .3s ease}
   .hint{margin:16px 0 0;text-align:center;font-size:14px;color:#7A9298;line-height:1.5}
 
   /* ---------- grid ---------- */
@@ -168,7 +197,7 @@
   .grid-sub{color:var(--ink-soft);font-size:15px;margin:0 0 12px}
 
   .toast{
-    position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:88vw;
+    position:fixed;inset-inline:0;bottom:96px;margin:auto;width:max-content;max-width:88vw;
     background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;
     box-shadow:0 14px 30px -12px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);
     transition:opacity .25s,transform .25s;pointer-events:none;z-index:50;text-align:center;line-height:1.45
@@ -179,6 +208,17 @@
     font-family:inherit;font-size:15px;font-weight:700;color:var(--teal-dark);box-shadow:0 5px 0 #CBE2D5;cursor:pointer}
   .install:active{transform:translateY(3px);box-shadow:0 2px 0 #CBE2D5}
 
+  @media (max-height:700px){
+    .wrap{padding-top:calc(10px + env(safe-area-inset-top))}
+    .paper{height:min(40dvh,300px)}
+    .sw{width:34px;height:34px}
+    .nameplate{padding:4px 12px 6px;margin-top:8px}
+    .ar-name{font-size:22px}
+    .speak{padding:11px 8px;font-size:15px}
+    .tool{width:46px;height:46px}
+    .tool.wide{font-size:15px}
+    .palette{padding:6px 2px 4px;gap:6px}
+  }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -215,14 +255,24 @@
       <span class="counter" dir="ltr"><b id="curNum">١</b> / ٣٠</span>
     </div>
 
+    <div class="bar"><i id="barFill" style="width:3%"></i></div>
+
     <div class="paper" id="paper">
-      <img id="drawImg" src="" alt="">
+      <canvas id="pad" aria-label="لوّن الرسمة"></canvas>
       <span class="num" id="pageNum">١</span>
+      <button class="nav prev" id="prevBtn" aria-label="الرسمة السابقة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+      <button class="nav next" id="nextBtn" aria-label="الرسمة اللي بعدها">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
     </div>
     <div class="nameplate">
       <p class="ar-name" id="arName">—</p>
       <p class="en-name" id="enName">—</p>
     </div>
+
+    <div class="palette" id="palette" role="group" aria-label="الألوان"></div>
 
     <div class="speak-row">
       <button class="speak ar" id="speakAr" data-lang="ar">
@@ -237,15 +287,19 @@
       </button>
     </div>
 
-    <div class="pager">
-      <button class="nav" id="prevBtn" aria-label="الرسمة السابقة">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    <div class="tools">
+      <button class="tool" id="undoBtn" aria-label="تراجع" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h9a7 7 0 010 14h-3"/></svg>
       </button>
-      <div class="bar"><i id="barFill" style="width:3%"></i></div>
-      <button class="nav" id="nextBtn" aria-label="الرسمة اللي بعدها">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      <button class="tool" id="resetBtn" aria-label="امسح التلوين">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/></svg>
+      </button>
+      <button class="tool wide save" id="saveBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><path d="M4 20h16"/></svg>
+        احفظ الرسمة
       </button>
     </div>
+    <p class="firsthint" id="firstHint" hidden>دوس على أي حاجة في الرسمة تلوّنها، واختار لون من فوق.</p>
     <p class="hint" id="voiceHint"></p>
   </section>
 
@@ -299,6 +353,21 @@ const PAGES = [
   {ar:"صاروخ",        sayAr:"صَارُوخ",          en:"ROCKET",       sayEn:"Rocket"}
 ];
 
+const COLORS = [
+  {hex:"#F2745F", n:"أحمر"},
+  {hex:"#F59B3C", n:"برتقالي"},
+  {hex:"#F7CE46", n:"أصفر"},
+  {hex:"#8CC63F", n:"أخضر"},
+  {hex:"#3FB1A5", n:"تركواز"},
+  {hex:"#4E9CD8", n:"أزرق"},
+  {hex:"#8E7BD6", n:"بنفسجي"},
+  {hex:"#EF87B4", n:"وردي"},
+  {hex:"#B4794A", n:"بني"},
+  {hex:"#3A4A50", n:"أسود"},
+  {hex:"#E3EBE7", n:"رمادي"},
+  {hex:"#FFFFFF", n:"ممحاة", eraser:true}
+];
+
 const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
 const ar = n => String(n).split("").map(d => AR_DIGITS[+d] ?? d).join("");
 const img = i => "img/" + String(i).padStart(2, "0") + ".webp";
@@ -308,7 +377,7 @@ const screens = { home: $("home"), page: $("page"), grid: $("grid") };
 let current = 1;
 let heard = new Set(JSON.parse(localStorage.getItem("heard") || "[]"));
 
-/* ---------- speech ---------- */
+/* ================= speech ================= */
 const synth = window.speechSynthesis || null;
 let voices = [];
 const loadVoices = () => { if (synth) voices = synth.getVoices() || []; };
@@ -318,7 +387,7 @@ function pickVoice(lang) {
   const want = lang.toLowerCase();
   const norm = v => (v.lang || "").replace("_", "-").toLowerCase();
   return voices.find(v => norm(v) === want)
-      || voices.find(v => norm(v).startsWith("ar") && want.startsWith("ar") && norm(v) === "ar-eg")
+      || voices.find(v => norm(v) === "ar-eg")
       || voices.find(v => norm(v).startsWith(want.split("-")[0]))
       || null;
 }
@@ -334,16 +403,12 @@ function speak(text, lang, btn) {
   if (!synth) { toast("المتصفح ده مش بيدعم الصوت. جرّب كروم أو سفاري."); return; }
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
-  u.lang = lang;
-  u.rate = 0.82;
-  u.pitch = 1.06;
-  const v = pickVoice(lang);
-  if (v) u.voice = v;
-  const paper = $("paper");
-  const arEl = $("arName"), enEl = $("enName");
+  u.lang = lang; u.rate = 0.82; u.pitch = 1.06;
+  const v = pickVoice(lang); if (v) u.voice = v;
+  const paper = $("paper"), arEl = $("arName"), enEl = $("enName");
   const clear = () => {
     paper.classList.remove("speaking");
-    if (btn) { btn.classList.remove("pulse", "playing"); }
+    if (btn) btn.classList.remove("pulse", "playing");
     arEl.classList.remove("lit"); enEl.classList.remove("lit");
   };
   u.onstart = () => {
@@ -352,13 +417,9 @@ function speak(text, lang, btn) {
     (lang.startsWith("ar") ? arEl : enEl).classList.add("lit");
     if (lang.startsWith("ar")) markHeard(current);
   };
-  u.onend = clear;
-  u.onerror = clear;
+  u.onend = clear; u.onerror = clear;
   synth.speak(u);
-  // iOS sometimes silently drops the first call; retry once after a tick
-  setTimeout(() => { if (synth.speaking === false && synth.pending === false) { try { synth.speak(u); } catch (e) {} } }, 320);
 }
-
 function markHeard(n) {
   heard.add(n);
   localStorage.setItem("heard", JSON.stringify([...heard]));
@@ -366,10 +427,225 @@ function markHeard(n) {
   if (tile) tile.classList.add("heard");
 }
 
-/* ---------- routing ---------- */
+/* ================= colouring ================= */
+const pad = $("pad");
+const pctx = pad.getContext("2d");
+let artCanvas = null, fillLayer = null, fctx = null, artData = null;
+let ops = [];                 // [{x,y,c}] colour index, or -1 = eraser(white)
+let colorIdx = +(localStorage.getItem("paintColor") || 0);
+let paintToken = 0;
+
+const keyOps = n => "paint-" + n;
+const loadOps = n => { try { return JSON.parse(localStorage.getItem(keyOps(n)) || "[]"); } catch (e) { return []; } };
+const saveOps = (n, list) => {
+  try {
+    if (list.length) localStorage.setItem(keyOps(n), JSON.stringify(list.slice(-120)));
+    else localStorage.removeItem(keyOps(n));
+  } catch (e) {}
+};
+
+function buildPalette() {
+  const box = $("palette");
+  box.innerHTML = "";
+  COLORS.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.className = "sw" + (c.eraser ? " eraser" : "");
+    b.style.background = c.hex;
+    b.setAttribute("aria-label", c.n);
+    b.setAttribute("aria-pressed", i === colorIdx ? "true" : "false");
+    b.dataset.i = i;
+    b.addEventListener("click", () => {
+      colorIdx = i;
+      localStorage.setItem("paintColor", String(i));
+      [...box.children].forEach(el => el.setAttribute("aria-pressed", el.dataset.i === String(i) ? "true" : "false"));
+    });
+    box.appendChild(b);
+  });
+}
+
+function loadArt(n) {
+  const token = ++paintToken;
+  return new Promise(resolve => {
+    const im = new Image();
+    im.onload = () => {
+      if (token !== paintToken) return resolve(false);
+      const max = 1000;
+      const sc = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
+      const w = Math.max(2, Math.round(im.naturalWidth * sc));
+      const h = Math.max(2, Math.round(im.naturalHeight * sc));
+      artCanvas = document.createElement("canvas");
+      artCanvas.width = w; artCanvas.height = h;
+      const ac = artCanvas.getContext("2d", { willReadFrequently: true });
+      ac.drawImage(im, 0, 0, w, h);
+      artData = ac.getImageData(0, 0, w, h).data;
+      fillLayer = document.createElement("canvas");
+      fillLayer.width = w; fillLayer.height = h;
+      fctx = fillLayer.getContext("2d", { willReadFrequently: true });
+      pad.width = w; pad.height = h;
+      clearFills();
+      ops = loadOps(n).filter(o => o && typeof o.x === "number");
+      replay();
+      resolve(true);
+    };
+    im.onerror = () => resolve(false);
+    im.src = img(n);
+  });
+}
+
+function clearFills() {
+  fctx.setTransform(1, 0, 0, 1, 0, 0);
+  fctx.globalCompositeOperation = "source-over";
+  fctx.fillStyle = "#FFFFFF";
+  fctx.fillRect(0, 0, fillLayer.width, fillLayer.height);
+}
+
+function compose() {
+  const w = pad.width, h = pad.height;
+  pctx.globalCompositeOperation = "source-over";
+  pctx.clearRect(0, 0, w, h);
+  pctx.drawImage(fillLayer, 0, 0);
+  pctx.globalCompositeOperation = "multiply";
+  pctx.drawImage(artCanvas, 0, 0);
+  pctx.globalCompositeOperation = "source-over";
+}
+
+/* flood fill that stops at the line art */
+function fillAt(x, y, hex) {
+  const w = fillLayer.width, h = fillLayer.height;
+  if (x < 0 || y < 0 || x >= w || y >= h) return false;
+  const start = (y * w + x) * 4;
+  const lum = 0.299 * artData[start] + 0.587 * artData[start + 1] + 0.114 * artData[start + 2];
+  if (lum < 130) return false;                        // tapped on a line
+  const img = fctx.getImageData(0, 0, w, h);
+  const d = img.data;
+  const rgb = hexToRgb(hex);
+  const open = (px, py) => {
+    const i = (py * w + px) * 4;
+    const L = 0.299 * artData[i] + 0.587 * artData[i + 1] + 0.114 * artData[i + 2];
+    return L >= 130;
+  };
+  const seen = new Uint8Array(w * h);
+  const stack = [x, y];
+  let guard = 0;
+  while (stack.length) {
+    if (++guard > 4e6) break;
+    const cy = stack.pop(), cx = stack.pop();
+    let xl = cx;
+    while (xl >= 0 && open(xl, cy) && !seen[cy * w + xl]) xl--;
+    xl++;
+    let xr = cx;
+    while (xr < w && open(xr, cy) && !seen[cy * w + xr]) xr++;
+    xr--;
+    for (let i = xl; i <= xr; i++) {
+      const k = (cy * w + i) * 4;
+      d[k] = rgb[0]; d[k + 1] = rgb[1]; d[k + 2] = rgb[2]; d[k + 3] = 255;
+      seen[cy * w + i] = 1;
+    }
+    for (const ny of [cy - 1, cy + 1]) {
+      if (ny < 0 || ny >= h) continue;
+      let inSpan = false;
+      for (let i = xl; i <= xr; i++) {
+        const ok = !seen[ny * w + i] && open(i, ny);
+        if (ok && !inSpan) { stack.push(i, ny); inSpan = true; }
+        else if (!ok) inSpan = false;
+      }
+    }
+  }
+  fctx.putImageData(img, 0, 0);
+  return true;
+}
+function hexToRgb(hex) {
+  const v = parseInt(hex.slice(1), 16);
+  return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+}
+
+function replay() {
+  clearFills();
+  for (const o of ops) fillAt(o.x, o.y, COLORS[o.c] ? COLORS[o.c].hex : "#FFFFFF");
+  compose();
+  $("undoBtn").disabled = ops.length === 0;
+}
+
+function paintAt(clientX, clientY) {
+  if (!artCanvas) return;
+  const r = pad.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const x = Math.round((clientX - r.left) * pad.width / r.width);
+  const y = Math.round((clientY - r.top) * pad.height / r.height);
+  const hex = COLORS[colorIdx] ? COLORS[colorIdx].hex : "#FFFFFF";
+  const before = ops.length;
+  if (!fillAt(x, y, hex)) return;
+  ops.push({ x, y, c: colorIdx });
+  saveOps(current, ops);
+  compose();
+  $("undoBtn").disabled = ops.length === before;
+  markPainted(current);
+  if (navigator.vibrate) navigator.vibrate(8);
+  if (!localStorage.getItem("paintHinted")) {
+    localStorage.setItem("paintHinted", "1");
+    $("firstHint").hidden = true;
+  }
+}
+
+function markPainted(n) {
+  const tile = document.querySelector('.tile[data-n="' + n + '"]');
+  if (tile) tile.classList.add("painted");
+}
+
+/* export a share-ready picture */
+function exportCanvas() {
+  const art = artCanvas;
+  const W = 1200;
+  const scale = W / art.width;
+  const dh = Math.round(art.height * scale);
+  const foot = 150;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = dh + foot;
+  const g = c.getContext("2d");
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, c.height);
+  g.drawImage(fillLayer, 0, 0, W, dh);
+  g.globalCompositeOperation = "multiply";
+  g.drawImage(art, 0, 0, W, dh);
+  g.globalCompositeOperation = "source-over";
+  const d = PAGES[current - 1];
+  g.textAlign = "center"; g.direction = "rtl";
+  g.fillStyle = "#17313A";
+  g.font = '800 46px "Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif';
+  g.fillText(d.ar + " · " + d.en, W / 2, dh + 66);
+  g.fillStyle = "#7A9298";
+  g.font = '600 28px "Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif';
+  g.fillText("كتاب التلوين · eng.br", W / 2, dh + 112);
+  return c;
+}
+
+async function savePicture() {
+  if (!artCanvas) return;
+  const c = exportCanvas();
+  const d = PAGES[current - 1];
+  c.toBlob(async blob => {
+    if (!blob) { toast("مش قادر أحفظ الصورة، جرّب تاني."); return; }
+    const file = new File([blob], "تلوين-" + current + ".png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file], title: d.ar + " · " + d.en, text: "لوّنتها في كتاب التلوين" });
+        return;
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+      }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "تلوين-" + current + ".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    toast("الصورة اتحفظت على الموبايل");
+  }, "image/png");
+}
+
+/* ================= routing / screens ================= */
 function show(name, push) {
   Object.entries(screens).forEach(([k, el]) => el.classList.toggle("active", k === name));
-  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+  window.scrollTo({ top: 0, behavior: "auto" });
   if (push !== false) {
     const hash = name === "page" ? "#p/" + current : "#" + name;
     if (location.hash !== hash) history.pushState({ screen: name, page: current }, "", hash);
@@ -380,9 +656,6 @@ function renderPage(n, dir) {
   const from = current;
   current = Math.min(30, Math.max(1, n));
   const d = PAGES[current - 1];
-  const im = $("drawImg");
-  im.src = img(current);
-  im.alt = d.ar + " — " + d.en;
   $("arName").textContent = d.ar;
   $("enName").textContent = d.en;
   $("pageNum").textContent = ar(current);
@@ -390,34 +663,36 @@ function renderPage(n, dir) {
   $("barFill").style.width = Math.round((current / 30) * 100) + "%";
   $("prevBtn").disabled = current === 1;
   $("nextBtn").disabled = current === 30;
+  $("voiceHint").textContent = "";
   document.title = d.ar + " — كتاب التلوين";
   if (screens.page.classList.contains("active") && location.hash !== "#p/" + current) {
     history.replaceState({ screen: "page", page: current }, "", "#p/" + current);
   }
-  $("voiceHint").textContent = "";
   if (dir && dir !== 0 && current !== from) {
     const shift = dir > 0 ? -22 : 22;
-    im.animate(
-      [{ transform: "translateX(" + shift + "px)", opacity: .25 }, { transform: "none", opacity: 1 }],
-      { duration: 240, easing: "cubic-bezier(.22,.9,.28,1)" }
-    );
-    const plate = document.querySelector(".nameplate");
-    plate.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
+    pad.animate([{ transform: "translateX(" + shift + "px)", opacity: .25 }, { transform: "none", opacity: 1 }],
+      { duration: 240, easing: "cubic-bezier(.22,.9,.28,1)" });
+    document.querySelector(".nameplate").animate(
+      [{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }],
       { duration: 240, easing: "ease-out" });
   }
+  loadArt(current).then(ok => {
+    if (ok) compose();
+    $("undoBtn").disabled = ops.length === 0;
+  });
   [current - 1, current + 1].forEach(k => { if (k >= 1 && k <= 30) { const pre = new Image(); pre.src = img(k); } });
 }
 
 function openPage(n, push) { renderPage(n); show("page", push); }
 
-/* ---------- grid ---------- */
+/* ================= grid ================= */
 function buildGrid() {
   const g = $("gridEl");
   g.innerHTML = "";
   PAGES.forEach((d, i) => {
     const n = i + 1;
     const b = document.createElement("button");
-    b.className = "tile" + (heard.has(n) ? " heard" : "");
+    b.className = "tile" + (heard.has(n) ? " heard" : "") + (loadOps(n).length ? " painted" : "");
     b.dataset.n = n;
     b.innerHTML = '<span class="n">' + ar(n) + '</span>' +
       '<img loading="lazy" src="' + img(n) + '" alt="' + d.ar + '">' +
@@ -427,7 +702,7 @@ function buildGrid() {
   });
 }
 
-/* ---------- events ---------- */
+/* ================= events ================= */
 $("startBtn").addEventListener("click", () => openPage(1));
 $("gridBtn").addEventListener("click", () => { buildGrid(); show("grid"); });
 $("gridBack").addEventListener("click", () => show("home"));
@@ -441,6 +716,37 @@ $("speakAr").addEventListener("click", e => {
   speak(PAGES[current - 1].sayAr, "ar-EG", e.currentTarget);
 });
 $("speakEn").addEventListener("click", e => speak(PAGES[current - 1].sayEn, "en-US", e.currentTarget));
+$("undoBtn").addEventListener("click", () => {
+  if (!ops.length) return;
+  ops.pop();
+  saveOps(current, ops);
+  replay();
+});
+$("resetBtn").addEventListener("click", () => {
+  if (!ops.length) { toast("الرسمة فاضية أصلاً"); return; }
+  ops = [];
+  saveOps(current, ops);
+  replay();
+  toast("اتمسح التلوين");
+});
+$("saveBtn").addEventListener("click", savePicture);
+
+/* tap to fill (a swipe still changes the page) */
+let downX = 0, downY = 0, downT = 0, tracking = false;
+pad.addEventListener("pointerdown", e => {
+  if (e.pointerType === "mouse" && e.button !== 0) return;
+  downX = e.clientX; downY = e.clientY; downT = Date.now(); tracking = true;
+});
+pad.addEventListener("pointerup", e => {
+  if (!tracking) return;
+  tracking = false;
+  const dist = Math.hypot(e.clientX - downX, e.clientY - downY);
+  if (dist < 12 && Date.now() - downT < 900) {
+    e.preventDefault();
+    paintAt(e.clientX, e.clientY);
+  }
+});
+pad.addEventListener("contextmenu", e => e.preventDefault());
 
 document.addEventListener("keydown", e => {
   if (!screens.page.classList.contains("active")) return;
@@ -448,19 +754,19 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") { if (current > 1) renderPage(current - 1, -1); }
 });
 
-// swipe
-let tx = 0, ty = 0, tracking = false;
-const paper = $("paper");
-paper.addEventListener("touchstart", e => {
+/* swipe on the card changes page */
+let tx = 0, ty = 0, swipeTrack = false;
+const paperEl = $("paper");
+paperEl.addEventListener("touchstart", e => {
   if (e.touches.length !== 1) return;
-  tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+  tx = e.touches[0].clientX; ty = e.touches[0].clientY; swipeTrack = true;
 }, { passive: true });
-paper.addEventListener("touchend", e => {
-  if (!tracking) return; tracking = false;
+paperEl.addEventListener("touchend", e => {
+  if (!swipeTrack) return;
+  swipeTrack = false;
   const dx = e.changedTouches[0].clientX - tx;
   const dy = e.changedTouches[0].clientY - ty;
-  if (Math.abs(dx) < 55 || Math.abs(dy) > Math.abs(dx)) return;
-  // RTL: swipe left (dx<0) goes to the next page
+  if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx)) return;
   if (dx < 0 && current < 30) renderPage(current + 1, 1);
   if (dx > 0 && current > 1) renderPage(current - 1, -1);
 }, { passive: true });
@@ -468,12 +774,12 @@ paper.addEventListener("touchend", e => {
 window.addEventListener("popstate", route);
 function route() {
   const h = location.hash || "";
-  if (h.startsWith("#p/")) { openPage(parseInt(h.slice(3), 10) || 1, false); }
+  if (h.startsWith("#p/")) openPage(parseInt(h.slice(3), 10) || 1, false);
   else if (h === "#grid") { buildGrid(); show("grid", false); }
-  else { show("home", false); }
+  else show("home", false);
 }
 
-/* ---------- install ---------- */
+/* install prompt */
 let deferred = null;
 window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault(); deferred = e; $("installBtn").hidden = false;
@@ -486,11 +792,13 @@ $("installBtn").addEventListener("click", async () => {
   deferred = null;
 });
 
-/* ---------- service worker ---------- */
+/* service worker */
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
+buildPalette();
+if (!localStorage.getItem("paintHinted")) { $("firstHint").hidden = false; }
 route();
 </script>
 </body>
